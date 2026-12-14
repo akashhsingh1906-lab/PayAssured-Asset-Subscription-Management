@@ -1,19 +1,23 @@
 # PayAssured — Smart IT Asset & Subscription Management
 
-Responsive asset and SaaS subscription management demo. The repository includes a browser-based dashboard, a FastAPI REST API starter, and a PostgreSQL schema.
+A responsive React/Vite frontend, FastAPI REST API starter, PostgreSQL schema, and static dashboard preview for managing company IT assets and SaaS subscriptions.
 
 ## Features
-- Overview KPIs for assets, employees, recurring spend, and upcoming renewals.
-- Asset inventory and employee assignment visibility.
-- Employee directory and software subscription/license utilization.
-- Monthly-equivalent recurring spend calculation.
-- Responsive layout and basic record creation interactions.
-- FastAPI endpoints and relational PostgreSQL schema.
+- Dashboard KPIs for assets, employees, recurring spend, and renewals.
+- Asset inventory with employee assignment/unassignment.
+- Employee directory and subscription license utilization.
+- Monthly-equivalent subscription spend calculation.
+- Responsive React frontend and interactive static preview at the repository root.
+- FastAPI endpoints, API docs, PostgreSQL schema, and CI workflows.
 
-## Run the dashboard
-Open `index.html` in a browser, or serve the repository root with `python -m http.server 8080` and visit http://localhost:8080.
+## React frontend
+```bash
+cd frontend
+npm install
+npm run dev
+``
 
-## Run the API
+## FastAPI backend
 ```bash
 cd backend
 python -m venv .venv
@@ -21,13 +25,19 @@ source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
-API docs: http://localhost:8000/docs. Demo API records currently use in-memory storage and reset when the process restarts.
+API docs: http://localhost:8000/docs. The current API uses in-memory sample records and resets when the process restarts. The React UI currently uses its own seeded client-side data and is not yet synchronized with API records.
 
 ## Database
-`db/schema.sql` defines the PostgreSQL tables and constraints. The API starter is not yet wired to this schema; connect a persistent repository/migration layer before production use.
+`db/schema.sql` defines PostgreSQL tables and integrity constraints. The API starter is not yet connected to PostgreSQL; add a persistent repository/migration layer before production use.
 
-## Verification / limitations
-The API tests can be run with `cd backend && pytest -q`. This is an assignment demo, not a production-ready service: authentication, authorization, persistent DB integration, audit logging, and deployment configuration remain required. Dashboard records are seeded client-side demo data; they are not yet synchronized with API records.
+## Tests and build
+```bash
+cd backend && pytest -q
+cd frontend && npm install && npm run build
+``
 
-## Screenshots
-Capture genuine screenshots after running the dashboard and add them under `screenshots/`. No fabricated screenshots are included.
+## Deployment
+A GitHub Pages workflow is included for the static root dashboard. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository to allow deployment. The API requires a separate Python hosting service and a managed PostgreSQL database.
+
+## Remaining production work
+Authentication, role-based authorization, persistent DB integration, audit logging, secure secret management, API/UI integration, and real UI screenshots are not included. This repository is an assignment demo/starter, not a production-ready asset system.
