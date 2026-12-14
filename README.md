@@ -1,43 +1,67 @@
 # PayAssured — Smart IT Asset & Subscription Management
 
-A responsive React/Vite frontend, FastAPI REST API starter, PostgreSQL schema, and static dashboard preview for managing company IT assets and SaaS subscriptions.
+A full-stack assignment demo with a React/Vite dashboard, FastAPI REST API, and SQLAlchemy persistence (SQLite locally; PostgreSQL in deployment).
 
-## Features
-- Dashboard KPIs for assets, employees, recurring spend, and renewals.
-- Asset inventory with employee assignment/unassignment.
-- Employee directory and subscription license utilization.
-- Monthly-equivalent subscription spend calculation.
-- Responsive React frontend and interactive static preview at the repository root.
-- FastAPI endpoints, API docs, PostgreSQL schema, and CI workflows.
+## Implemented
+- Live dashboard metrics backed by API data.
+- Employee directory: create, list, delete; duplicate email protection.
+- Asset inventory: create, list, assign/unassign, delete; serial-number uniqueness.
+- SaaS subscriptions: create, list, delete; seat validation and monthly-equivalent spend.
+- Renewal date tracking and responsive dashboard.
+- Persistent database via SQLAlchemy; SQLite by default and PostgreSQL via `DATABASE_URL`.
+- Health endpoint checks database connectivity; OpenAPI docs at `/docs`.
 
-## React frontend
-```bash
-cd frontend
-npm install
-npm run dev
-``
+## Run locally
 
-## FastAPI backend
+### Backend
 ```bash
 cd backend
 python -m venv .venv
+# Windows: .venv\\Scripts\\activate
 source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
-API docs: http://localhost:8000/docs. The current API uses in-memory sample records and resets when the process restarts. The React UI currently uses its own seeded client-side data and is not yet synchronized with API records.
 
-## Database
-`db/schema.sql` defines PostgreSQL tables and integrity constraints. The API starter is not yet connected to PostgreSQL; add a persistent repository/migration layer before production use.
-
-## Tests and build
+### Frontend (new terminal)
 ```bash
-cd backend && pytest -q
-cd frontend && npm install && npm run build
-``
+cd frontend
+npm install
+# Optional: set VITE_API_URL=http://localhost:8000 in frontend/.env.local
+npm run dev
+```
+
+Open the Vite URL shown in the terminal. API docs: http://localhost:8000/docs. The default local database is `backend/payassured.db` and is created automatically with demo records on first startup.
+
+## Environment variables
+
+Backend:
+- `DATABASE_URL`: SQLAlchemy URL. Defaults to `sqlite:///./payassured.db`; use a managed PostgreSQL URL for hosted deployments.
+- `CORS_ORIGINS`: comma-separated allowed frontend origins; defaults to `*` for the assignment demo.
+
+Frontend:
+- `VITE_API_URL`: backend base URL; defaults to `http://localhost:8000`.
+
+See `.env.example`.
+
+## Tests and production build
+```bash
+cd backend
+pip install -r requirements.txt
+PYTHONPATH=. pytest -q
+cd ../frontend
+npm ci
+npm run build
+```
+
+GitHub Actions runs backend tests and the frontend production build on pushes and pull requests.
 
 ## Deployment
-A GitHub Pages workflow is included for the static root dashboard. Enable **Settings → Pages → Build and deployment → Source: GitHub Actions** in the repository to allow deployment. The API requires a separate Python hosting service and a managed PostgreSQL database.
+A Render Blueprint is provided in `render.yaml` for a Python API service and static React site. Connect the repository in Render and create the Blueprint. Configure a persistent PostgreSQL database and set `DATABASE_URL` to its internal connection string before using real data. The Render blueprint's static site expects the API at `https://payassured-api.onrender.com`; if Render assigns a different URL, update `VITE_API_URL` in the static-site environment and redeploy.
 
-## Remaining production work
-Authentication, role-based authorization, persistent DB integration, audit logging, secure secret management, API/UI integration, and real UI screenshots are not included. This repository is an assignment demo/starter, not a production-ready asset system.
+GitHub Pages can host only the static frontend; it cannot host the FastAPI backend or its database. Use Render (or equivalent) for the full-stack deployment.
+
+## Assignment submission notes
+- Use demo/sample data only; do not enter confidential company information.
+- Authentication, role-based access control, audit trails, and automated database migrations are outside this assignment-demo scope and would be required before production use.
+- Add genuine screenshots from a running local or deployed instance to `screenshots/` before submission. Do not use mock screenshots as evidence.
