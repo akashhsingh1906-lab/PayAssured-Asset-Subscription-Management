@@ -1,58 +1,32 @@
 # PayAssured — Smart IT Asset & Subscription Management
 
-Full-stack internship assignment implementation.
+This public repository has been created for the PayAssured full-stack assignment.
 
-## Stack
-- React 18 + Vite + Recharts
-- FastAPI + SQLAlchemy 2 + Pydantic
-- PostgreSQL (SQLite used for automated tests)
+## Current repository status
+The repository currently contains the project overview and Git ignore rules. **The full application source has not yet been pushed to this repository.** Do not treat this GitHub URL as the complete source-code submission until the `frontend/`, `backend/`, and `db/` directories appear here.
 
-## Features
-- Employee create, list, search, update and department/status filters
-- IT asset create, list, search, sorting, assignment/unassignment and warranty tracking
-- Software subscription create, list, update, renewal, billing-cycle calculations and license utilization
-- Dashboard metrics, recurring expense breakdowns, upcoming renewals and warranty alerts
-- Seed data with fictional sample employees, assets and subscriptions
-- FastAPI interactive API docs at `/docs`
+The complete source bundle is available separately as `payassured-fullstack-complete.zip` in the ChatGPT conversation where the project was prepared.
 
-## Run locally
-See [the full project README](./payassured-fullstack/README.md) for prerequisites, environment variables, database setup, API routes and detailed run instructions.
+## Implemented in the source bundle
+- React 18 + Vite frontend with dashboard, employee, asset and subscription workflows
+- FastAPI + SQLAlchemy backend
+- PostgreSQL schema and sample seed data
+- Employee, asset and subscription CRUD APIs
+- Asset assignment/unassignment and subscription renewal workflows
+- Dashboard metrics, expense equivalents, license utilization and upcoming alerts
+- Backend tests
 
-### Backend
-```bash
-cd payassured-fullstack/backend
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-# Set DATABASE_URL to your PostgreSQL database in .env
-python seed.py
-uvicorn app.main:app --reload --port 8000
-```
+## Verification notes
+- Backend test suite: 5 passed against an isolated SQLite test database.
+- PostgreSQL end-to-end integration: not verified here.
+- Frontend production build: not verified; npm dependency installation timed out in this environment.
+- Genuine UI screenshots: not captured.
+- Live deployment: not configured.
 
-### Frontend
-```bash
-cd payassured-fullstack/frontend
-npm install
-cp .env.example .env
-npm run dev
-```
+## Before submission
+1. Push the complete source folders to this repository.
+2. Run the app with PostgreSQL and verify the frontend/backend together.
+3. Capture the required genuine screenshots from the running app.
+4. Add the screenshots and final setup instructions here.
 
-## Tests
-Backend automated tests:
-```bash
-cd payassured-fullstack/backend
-pytest -q
-```
-
-## Assignment verification status
-- Backend automated tests: 5 passing in the isolated SQLite test environment.
-- PostgreSQL-backed end-to-end run: not yet verified in this environment.
-- Frontend production build: not verified because dependency installation timed out in this environment.
-- Genuine application screenshots: not yet captured.
-- Public live deployment: not configured.
-
-Do not treat the unverified items above as completed. Capture screenshots from a running app and verify both services against PostgreSQL before final submission.
-
-## Notes
-All seed data is fictional. No production credentials are included. This is an internship-assignment/demo application, not a hardened production system; authentication, role-based permissions, migrations and audit history are future hardening items.
+Do not submit this repository as a complete implementation until those items are complete.
